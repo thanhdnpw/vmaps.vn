@@ -1,16 +1,10 @@
 <script setup lang="ts">
-// Nội dung mẫu chép nguyên từ Framer (còn sót của template), cần thay trước khi lên store.
-const paragraphs = [
-  'PLACEHOLDER. Replace this page before you launch. This text is sample copy shipped with the template and is not legal advice.',
-  'This policy explains what Streaks collects, why, and what control you have. App stores require a live privacy URL before you can publish, so this page must be completed.',
-  'We collect account details you give us, activity data from sessions you record, and device data needed to sync with watches and fitness platforms you connect.',
-  'Activity data is used to build and adapt your training plan. Aggregated, non-identifying data may be used to improve pacing accuracy. We do not sell personal data.',
-  'You can export or delete your data at any time from account settings. Deletion removes your sessions, routes, and club memberships within 30 days.'
-]
+// Nội dung chép từ https://tasco-tmaps.web.app/chinh-sach-bao-mat.html
+import privacyHtml from '~/assets/legal/privacy.html?raw'
 
 usePageSeo({
-  title: 'Privacy Policy | VMAP',
-  description: 'Chính sách quyền riêng tư của VMAP: dữ liệu được thu thập, mục đích sử dụng và quyền kiểm soát dữ liệu của bạn.'
+  title: 'Chính sách bảo mật | VMAP',
+  description: 'Chính sách bảo mật của ứng dụng VMAP: thông tin được thu thập, mục đích sử dụng dữ liệu vị trí, bên thứ ba và quyền của bạn.'
 })
 </script>
 
@@ -21,10 +15,14 @@ usePageSeo({
       Legal
     </p>
     <h1 class="text-display-lg text-fg">
-      Privacy Policy
+      Chính sách bảo mật
     </h1>
-    <p v-for="(text, i) in paragraphs" :key="i" class="max-w-160 text-body-md text-fg-muted">
-      {{ text }}
+    <p class="text-body-md text-fg-muted">
+      Áp dụng cho ứng dụng <strong class="font-bold text-fg">VMAP</strong> - hiệu lực từ 07/09/2026. Cập nhật lần cuối: 07/09/2026.
     </p>
+    <LegalDocumentBody
+      :html="privacyHtml"
+      class="flex flex-col gap-4 [&_h2]:mt-6 [&_li]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-6"
+    />
   </main>
 </template>
