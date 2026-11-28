@@ -1,28 +1,28 @@
 <script setup lang="ts">
-// Footer (docs/design-spec.md §2 #7). Nhãn tiếng Anh giữ nguyên như ảnh design (còn sót từ template).
+// Footer (docs/design-spec.md §2 #7). Nhãn đã Việt hoá (ảnh design còn nhãn tiếng Anh của template).
 const columns = [
   {
-    heading: 'Product',
+    heading: 'Sản phẩm',
     links: [
-      { label: 'How it works', to: '/#how-it-works' },
-      { label: 'Features', to: '/#features' },
-      { label: 'Stories', to: '/#stories' }
+      { label: 'Cách hoạt động', to: '/#how-it-works' },
+      { label: 'Tính năng', to: '/#features' },
+      { label: 'Câu chuyện', to: '/#stories' }
     ]
   },
   {
-    heading: 'Company',
+    heading: 'Công ty',
     links: [
-      { label: 'Changelog', to: '/changelog' },
-      { label: 'Press', to: '/press' },
+      { label: 'Nhật ký cập nhật', to: '/changelog' },
+      { label: 'Báo chí', to: '/press' },
       // Framer đang trỏ mailto của template (hello@streaks.app), chờ email thật
-      { label: 'Contact', to: '/#lien-he' }
+      { label: 'Liên hệ', to: '/#lien-he' }
     ]
   },
   {
-    heading: 'Legal',
+    heading: 'Pháp lý',
     links: [
-      { label: 'Terms & Conditions', to: '/legal/terms-and-conditions' },
-      { label: 'Privacy Policy', to: '/privacy' }
+      { label: 'Điều khoản sử dụng', to: '/legal/terms-and-conditions' },
+      { label: 'Chính sách bảo mật', to: '/privacy' }
     ]
   }
 ]
@@ -44,14 +44,14 @@ const columns = [
         </div>
 
         <!-- Phone: 2 cột, các hàng cao bằng nhau như Framer -->
-        <nav class="grid flex-1 auto-rows-fr grid-cols-2 gap-y-12 md:grid-cols-3" aria-label="Chân trang">
+        <nav class="grid flex-1 auto-rows-fr grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3" aria-label="Chân trang">
           <div v-for="column in columns" :key="column.heading" class="flex flex-col gap-4">
             <p class="text-fg">
               {{ column.heading }}
             </p>
             <ul class="flex flex-col gap-3 md:gap-2.5">
               <li v-for="link in column.links" :key="link.label">
-                <NuxtLink :to="link.to" class="whitespace-nowrap text-fg-muted transition-colors hover:text-fg">
+                <NuxtLink :to="link.to" class="text-fg-muted transition-colors hover:text-fg">
                   {{ link.label }}
                 </NuxtLink>
               </li>
